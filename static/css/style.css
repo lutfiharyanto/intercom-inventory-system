@@ -1122,6 +1122,10 @@ select {
   .content::before {
     left: var(--sp-2);
   }
+
+  .table-wrap {
+    scrollbar-width: thin;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1197,6 +1201,13 @@ select {
 
   .content::before {
     display: none;
+  }
+
+  /* Wide tables scroll inside their wrapper; the rule marks the cut edge and
+     the wrapper is focusable so the same content is reachable by keyboard. */
+  .table-wrap {
+    overflow-x: scroll;
+    border-right: 3px solid var(--rule-strong);
   }
 
   .content {

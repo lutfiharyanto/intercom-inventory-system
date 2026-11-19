@@ -33,7 +33,7 @@
       <a href="{{ url_for('items') }}">View all items</a>
     </div>
     {% if attention_items %}
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Items needing attention">
         <table class="table table-compact">
           <thead>
             <tr>
@@ -72,7 +72,7 @@
       <a href="{{ url_for('items') }}">View all items</a>
     </div>
     {% if recent_items %}
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Recently added items">
         <table class="table table-compact">
           <thead>
             <tr>
