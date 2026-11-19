@@ -45,7 +45,7 @@ Paper and ink, not glass and neon. The data is the ornament.
 
 ## Palette
 
-Exactly 12 tokens. No colour literal may appear outside `:root`.
+Twelve colour tokens plus one scrim. No colour literal may appear outside `:root`.
 
 | Token | Value | Role |
 | --- | --- | --- |
@@ -61,6 +61,7 @@ Exactly 12 tokens. No colour literal may appear outside `:root`.
 | `--low` | `#8a5f16` | low stock |
 | `--out` | `#8c3a2b` | out of stock, destructive |
 | `--focus` | `#1f4e3d` | focus ring |
+| `--scrim` | `rgba(28, 26, 23, 0.38)` | modal backdrop, overlay |
 
 Contrast is verified per pair at Bootstrap; anything below 4.5:1 for normal text
 is rejected (WCAG AA). `--low` is deliberately darker than a "nice" ochre for

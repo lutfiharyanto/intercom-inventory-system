@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledger — component specimen</title>
+  <link rel="stylesheet" href="../../static/css/style.css">
+  <style>
+    /* Specimen-only scaffolding. Not part of the product stylesheet. */
+    .spec { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+    .spec-section { margin-top: 40px; border-top: 1px solid var(--rule-strong); padding-top: 16px; }
+    .spec-section > h2 { font-size: 20px; margin-bottom: 4px; }
+    .spec-note { color: var(--ink-faint); font-size: 13px; margin: 0 0 20px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .swatch { border: 1px solid var(--rule-strong); }
+    .swatch i { display: block; height: 46px; }
+    .swatch span { display: block; padding: 6px 8px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); border-top: 1px solid var(--rule); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; max-width: 420px; }
+    .type-display { font-family: var(--font-display); font-size: 44px; line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+    .type-xl { font-family: var(--font-display); font-size: 26px; margin: 0; }
+    .type-body { font-size: 16px; margin: 0; }
+    .type-mono { font-family: var(--font-mono); font-size: 13px; margin: 0; color: var(--ink-muted); }
+    .type-meta { font-size: 12px; color: var(--ink-faint); margin: 0; }
+  </style>
+</head>
+<body>
+<main class="spec">
+  <header class="page-head">
+    <div>
+      <h1 style="font-size:34px;margin:0">Ledger</h1>
+      <p class="muted" style="margin:4px 0 0">Component specimen for the inventory redesign. Paper, ink, rules.</p>
+    </div>
+    <span class="badge badge-in">in stock</span>
+  </header>
+
+  <section class="spec-section">
+    <h2>Type</h2>
+    <p class="spec-note">Newsreader for display, Public Sans for UI, IBM Plex Mono for codes and quantities.</p>
+    <p class="type-display">Rp 26.530.000</p>
+    <p class="type-xl" style="margin-top:12px">Needs attention</p>
+    <p class="type-body" style="margin-top:12px">Mechanical Keyboard · 12 pcs · Electronics</p>
+    <p class="type-mono" style="margin-top:8px">KB-001 / HD-001 / NT-001</p>
+    <p class="type-meta" style="margin-top:8px">At current stock levels</p>
+  </section>
+
+  <section class="spec-section">
+    <h2>Palette</h2>
+    <p class="spec-note">Thirteen tokens, no colour literal outside :root.</p>
+    <div class="swatches">
+      <div class="swatch"><i style="background:var(--paper)"></i><span>--paper</span></div>
+      <div class="swatch"><i style="background:var(--paper-raised)"></i><span>--paper-raised</span></div>
+      <div class="swatch"><i style="background:var(--ink)"></i><span>--ink</span></div>
+      <div class="swatch"><i style="background:var(--ink-muted)"></i><span>--ink-muted</span></div>
+      <div class="swatch"><i style="background:var(--ink-faint)"></i><span>--ink-faint</span></div>
+      <div class="swatch"><i style="background:var(--rule)"></i><span>--rule</span></div>
+      <div class="swatch"><i style="background:var(--rule-strong)"></i><span>--rule-strong</span></div>
+      <div class="swatch"><i style="background:var(--margin-rule)"></i><span>--margin-rule</span></div>
+      <div class="swatch"><i style="background:var(--ok)"></i><span>--ok</span></div>
+      <div class="swatch"><i style="background:var(--low)"></i><span>--low</span></div>
+      <div class="swatch"><i style="background:var(--out)"></i><span>--out</span></div>
+      <div class="swatch"><i style="background:var(--focus)"></i><span>--focus</span></div>
+    </div>
+  </section>
+
+  <section class="spec-section">
+    <h2>Buttons</h2>
+    <p class="spec-note">36px, 2px radius. Primary is ink, not a colour accent.</p>
+    <div class="row">
+      <button class="btn btn-primary" type="button">Add item</button>
+      <button class="btn btn-secondary" type="button">Apply filters</button>
+      <button class="btn btn-ghost" type="button">Reset</button>
+      <button class="btn btn-danger" type="button">Delete</button>
+      <button class="btn btn-secondary" type="button" disabled>Disabled</button>
+      <a class="btn btn-ghost" href="#"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg> With icon</a>
+      <button class="icon-btn" type="button" aria-label="Edit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+    </div>
+  </section>
+
+  <section class="spec-section">
+    <h2>Status</h2>
+    <p class="spec-note">Square tags. No pills, no dots.</p>
+    <div class="row">
+      <span class="badge badge-in">In stock</span>
+      <span class="badge badge-low">Low stock</span>
+      <span class="badge badge-out">Out of stock</span>
+    </div>
+  </section>
+
+  <section class="spec-section">
+    <h2>Form</h2>
+    <p class="spec-note">Labels above, 1px inputs on raised paper.</p>
+    <div class="form-grid" style="max-width:640px">
+      <div class="field">
+        <label for="s-name">Item name <span class="req">*</span></label>
+        <input id="s-name" value="Mechanical Keyboard">
+        <p class="field-hint">Shown in lists and the dashboard.</p>
+      </div>
+      <div class="field">
+        <label for="s-cat">Category <span class="req">*</span></label>
+        <select id="s-cat"><option>Electronics</option><option>Furniture</option></select>
+      </div>
+      <div class="field">
+        <label for="s-price">Price (IDR) <span class="req">*</span></label>
+        <input id="s-price" class="invalid" value="-5">
+        <p class="field-error">Price must be a positive number.</p>
+      </div>
+      <div class="field">
+        <label for="s-unit">Unit</label>
+        <input id="s-unit" placeholder="pcs">
+      </div>
+    </div>
+  </section>
+
+  <section class="spec-section">
+    <h2>Table</h2>
+    <p class="spec-note">Double rule under the header, hairlines between rows.</p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>Code</th><th>Name</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="code">KB-001</span></td><td><div class="item-name">Mechanical Keyboard</div><span class="muted small">pcs</span></td><td>Electronics</td><td class="num">Rp 1.250.000</td><td class="num">12 <span class="muted small">/ min 5</span></td><td><span class="badge badge-in">In stock</span></td></tr>
+          <tr><td><span class="code">HD-001</span></td><td><div class="item-name">USB-C Headset</div><span class="muted small">pcs</span></td><td>Electronics</td><td class="num">Rp 450.000</td><td class="num">0 <span class="muted small">/ min 2</span></td><td><span class="badge badge-out">Out of stock</span></td></tr>
+          <tr><td><span class="code">DS-001</span></td><td><div class="item-name">Standing Desk</div><span class="muted small">unit</span></td><td>Furniture</td><td class="num">Rp 2.750.000</td><td class="num">1 <span class="muted small">/ min 1</span></td><td><span class="badge badge-low">Low stock</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="spec-section">
+    <h2>Alerts</h2>
+    <p class="spec-note">Colour lives in the left rule, text stays ink.</p>
+    <div class="flash-list" style="max-width:640px">
+      <div class="alert alert-success"><span>Item created.</span><button class="alert-close" type="button">&times;</button></div>
+      <div class="alert alert-warning"><span>Stock is below the minimum level.</span><button class="alert-close" type="button">&times;</button></div>
+      <div class="alert alert-error"><span>Category is in use and cannot be deleted.</span><button class="alert-close" type="button">&times;</button></div>
+      <div class="alert alert-info"><span>Changes are saved automatically.</span><button class="alert-close" type="button">&times;</button></div>
+    </div>
+  </section>
+
+  <section class="spec-section">
+    <h2>Ledger strip</h2>
+    <p class="spec-note">The dashboard figures share one sheet instead of four floating cards.</p>
+    <div class="stats-grid">
+      <article class="stat-card"><span class="stat-label">Total items</span><strong class="stat-value">8</strong><span class="stat-meta">Products in the catalog</span></article>
+      <article class="stat-card"><span class="stat-label">Categories</span><strong class="stat-value">3</strong><span class="stat-meta">Groups in use</span></article>
+      <article class="stat-card"><span class="stat-label">Stock value</span><strong class="stat-value stat-value-money">Rp 26.530.000</strong><span class="stat-meta">At current stock levels</span></article>
+      <article class="stat-card"><span class="stat-label">Needs attention</span><strong class="stat-value">4</strong><span class="stat-meta">Low or out of stock</span></article>
+    </div>
+  </section>
+
+  <section class="spec-section">
+    <h2>Empty, pagination, error</h2>
+    <div class="empty-state" style="border-top:1px solid var(--rule)">
+      <h3>No items match your filters</h3>
+      <p>Try a different search term or clear the filters.</p>
+      <a class="btn btn-secondary" href="#">Clear filters</a>
+    </div>
+    <nav class="pagination" aria-label="Pagination" style="margin-top:20px">
+      <a class="page-link" href="#">&lsaquo;</a>
+      <a class="page-link current" href="#">1</a>
+      <a class="page-link" href="#">2</a>
+      <a class="page-link" href="#">3</a>
+      <span class="page-ellipsis">&hellip;</span>
+      <a class="page-link" href="#">8</a>
+      <a class="page-link" href="#">&rsaquo;</a>
+    </nav>
+  </section>
+
+  <section class="spec-section">
+    <h2>Dialog</h2>
+    <p class="spec-note">Paper sheet, ink rule on top, scrim at 38%.</p>
+    <div class="modal" style="width:420px;max-width:100%;padding:24px;border-top-width:2px;border-top-style:solid">
+      <h2>Delete item?</h2>
+      <p class="modal-text">Delete &ldquo;Mechanical Keyboard&rdquo;? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button">Cancel</button>
+        <button class="btn btn-danger" type="button">Delete</button>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
