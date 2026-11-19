@@ -1,0 +1,57 @@
+{% extends "base_app.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Categories{% endblock %}
+{% block page_title %}Categories{% endblock %}
+{% block page_content %}
+<div class="page-head">
+  <p class="muted">Group items so the catalog stays easy to browse.</p>
+  <a class="btn btn-primary" href="{{ url_for('new_category') }}">{{ icon('plus') }} Add category</a>
+</div>
+
+<section class="card">
+  {% if category_rows %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th class="num">Items</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for category in category_rows %}
+            <tr>
+              <td><div class="item-name">{{ category['name'] }}</div></td>
+              <td class="muted">{{ category['description'] or '—' }}</td>
+              <td class="num">{{ category['item_count'] }}</td>
+              <td class="actions-col">
+                <a class="icon-btn" href="{{ url_for('edit_category', category_id=category['id']) }}" title="Edit {{ category['name'] }}" aria-label="Edit {{ category['name'] }}">{{ icon('edit') }}</a>
+                <button
+                  class="icon-btn icon-btn-danger"
+                  type="button"
+                  title="Delete {{ category['name'] }}"
+                  aria-label="Delete {{ category['name'] }}"
+                  data-delete-url="{{ url_for('delete_category', category_id=category['id']) }}"
+                  data-delete-title="Delete category?"
+                  data-delete-message="Delete &quot;{{ category['name'] }}&quot;? This action cannot be undone."
+                >{{ icon('trash') }}</button>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer">
+      <span class="muted">{{ category_rows|length }} categor{{ 'y' if category_rows|length == 1 else 'ies' }}</span>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h3>No categories yet</h3>
+      <p>Create a category before adding items to the catalog.</p>
+      <a class="btn btn-primary" href="{{ url_for('new_category') }}">{{ icon('plus') }} Add category</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

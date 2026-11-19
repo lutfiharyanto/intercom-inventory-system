@@ -1,0 +1,76 @@
+{% extends "base_app.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ 'Edit item' if is_edit else 'Add item' }}{% endblock %}
+{% block page_title %}{{ 'Edit item' if is_edit else 'Add item' }}{% endblock %}
+{% block page_content %}
+<div class="page-head">
+  <p class="muted">{{ 'Update the details and stock level for this item.' if is_edit else 'Add a new product to the inventory.' }}</p>
+  <a class="btn btn-ghost" href="{{ url_for('items') }}">{{ icon('arrow-left') }} Back to items</a>
+</div>
+
+<section class="card form-card">
+  <form method="post" class="form" data-loading-text="Saving...">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% if errors %}
+      <div class="alert alert-error" role="alert">Please fix the highlighted fields and try again.</div>
+    {% endif %}
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="code">Code <span class="req">*</span></label>
+        <input id="code" name="code" value="{{ item['code'] }}" required maxlength="32" placeholder="e.g. KB-001" class="{% if errors.get('code') %}invalid{% endif %}">
+        <p class="field-hint">Letters, numbers, dots, dashes, underscores, or slashes.</p>
+        {% if errors.get('code') %}<p class="field-error">{{ errors.get('code') }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="name">Name <span class="req">*</span></label>
+        <input id="name" name="name" value="{{ item['name'] }}" required maxlength="120" placeholder="e.g. Mechanical Keyboard" class="{% if errors.get('name') %}invalid{% endif %}">
+        {% if errors.get('name') %}<p class="field-error">{{ errors.get('name') }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="category_id">Category <span class="req">*</span></label>
+        <select id="category_id" name="category_id" required class="{% if errors.get('category_id') %}invalid{% endif %}">
+          <option value="">Select a category</option>
+          {% for category in categories %}
+            <option value="{{ category['id'] }}" {% if item['category_id']|string == category['id']|string %}selected{% endif %}>{{ category['name'] }}</option>
+          {% endfor %}
+        </select>
+        {% if errors.get('category_id') %}<p class="field-error">{{ errors.get('category_id') }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="unit">Unit</label>
+        <input id="unit" name="unit" value="{{ item['unit'] }}" maxlength="20" placeholder="pcs" class="{% if errors.get('unit') %}invalid{% endif %}">
+        {% if errors.get('unit') %}<p class="field-error">{{ errors.get('unit') }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="price">Price (IDR) <span class="req">*</span></label>
+        <input id="price" name="price" type="number" min="0" step="0.01" value="{{ item['price'] }}" required placeholder="0" class="{% if errors.get('price') %}invalid{% endif %}">
+        {% if errors.get('price') %}<p class="field-error">{{ errors.get('price') }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="stock">Stock <span class="req">*</span></label>
+        <input id="stock" name="stock" type="number" min="0" step="1" value="{{ item['stock'] }}" required placeholder="0" class="{% if errors.get('stock') %}invalid{% endif %}">
+        {% if errors.get('stock') %}<p class="field-error">{{ errors.get('stock') }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="min_stock">Minimum stock</label>
+        <input id="min_stock" name="min_stock" type="number" min="0" step="1" value="{{ item['min_stock'] }}" placeholder="5" class="{% if errors.get('min_stock') %}invalid{% endif %}">
+        <p class="field-hint">Items at or below this level are flagged.</p>
+        {% if errors.get('min_stock') %}<p class="field-error">{{ errors.get('min_stock') }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{{ 'Save changes' if is_edit else 'Create item' }}</button>
+      <a class="btn btn-secondary" href="{{ url_for('items') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base_app.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ 'Edit category' if is_edit else 'Add category' }}{% endblock %}
+{% block page_title %}{{ 'Edit category' if is_edit else 'Add category' }}{% endblock %}
+{% block page_content %}
+<div class="page-head">
+  <p class="muted">{{ 'Update the name or description of this category.' if is_edit else 'Create a group for related items.' }}</p>
+  <a class="btn btn-ghost" href="{{ url_for('categories') }}">{{ icon('arrow-left') }} Back to categories</a>
+</div>
+
+<section class="card form-card">
+  <form method="post" class="form" data-loading-text="Saving...">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% if errors %}
+      <div class="alert alert-error" role="alert">Please fix the highlighted fields and try again.</div>
+    {% endif %}
+
+    <div class="form-grid">
+      <div class="field field-full">
+        <label for="name">Name <span class="req">*</span></label>
+        <input id="name" name="name" value="{{ category['name'] }}" required maxlength="80" placeholder="e.g. Electronics" class="{% if errors.get('name') %}invalid{% endif %}">
+        {% if errors.get('name') %}<p class="field-error">{{ errors.get('name') }}</p>{% endif %}
+      </div>
+
+      <div class="field field-full">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" maxlength="255" placeholder="Optional short description" class="{% if errors.get('description') %}invalid{% endif %}">{{ category['description'] or '' }}</textarea>
+        {% if errors.get('description') %}<p class="field-error">{{ errors.get('description') }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{{ 'Save changes' if is_edit else 'Create category' }}</button>
+      <a class="btn btn-secondary" href="{{ url_for('categories') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends "base_app.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_content %}
+<section class="stats-grid">
+  <article class="stat-card">
+    <span class="stat-label">Total items</span>
+    <strong class="stat-value">{{ stats['total_items'] }}</strong>
+    <span class="stat-meta">Products in the catalog</span>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Categories</span>
+    <strong class="stat-value">{{ stats['total_categories'] }}</strong>
+    <span class="stat-meta">Groups in use</span>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Stock value</span>
+    <strong class="stat-value stat-value-money">{{ stats['total_value']|idr }}</strong>
+    <span class="stat-meta">At current stock levels</span>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Needs attention</span>
+    <strong class="stat-value">{{ stats['attention_count'] }}</strong>
+    <span class="stat-meta">Low or out of stock</span>
+  </article>
+</section>
+
+<div class="panel-grid">
+  <section class="card">
+    <div class="card-header">
+      <h2>Needs attention</h2>
+      <a href="{{ url_for('items') }}">View all items</a>
+    </div>
+    {% if attention_items %}
+      <div class="table-wrap">
+        <table class="table table-compact">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th class="num">Stock</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in attention_items %}
+              <tr>
+                <td>
+                  <div class="item-name">{{ item['name'] }}</div>
+                  <span class="muted small">{{ item['code'] }}</span>
+                </td>
+                <td>{{ item['category_name'] }}</td>
+                <td class="num">{{ item['stock'] }} <span class="muted small">/ min {{ item['min_stock'] }}</span></td>
+                <td><span class="badge badge-{{ item['status'] }}">{{ item['status']|status_label }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state small">
+        <h3>All stock levels look healthy</h3>
+        <p>No items are at or below their minimum stock.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Recently added</h2>
+      <a href="{{ url_for('items') }}">View all items</a>
+    </div>
+    {% if recent_items %}
+      <div class="table-wrap">
+        <table class="table table-compact">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th class="num">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in recent_items %}
+              <tr>
+                <td>
+                  <div class="item-name">{{ item['name'] }}</div>
+                  <span class="muted small">{{ item['code'] }}</span>
+                </td>
+                <td>{{ item['category_name'] }}</td>
+                <td class="num">{{ item['price']|idr }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state small">
+        <h3>No items yet</h3>
+        <p>Add your first item to see it here.</p>
+        <a class="btn btn-primary" href="{{ url_for('new_item') }}">{{ icon('plus') }} Add item</a>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

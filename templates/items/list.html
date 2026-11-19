@@ -1,0 +1,112 @@
+{% extends "base_app.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Items{% endblock %}
+{% block page_title %}Items{% endblock %}
+{% block page_content %}
+<div class="page-head">
+  <p class="muted">Track product codes, pricing, categories, and stock levels.</p>
+  <a class="btn btn-primary" href="{{ url_for('new_item') }}">{{ icon('plus') }} Add item</a>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('items') }}">
+  <div class="search-field">
+    {{ icon('search') }}
+    <input type="search" name="q" value="{{ q }}" placeholder="Search by name or code..." aria-label="Search items">
+  </div>
+  <select name="category_id" aria-label="Filter by category">
+    <option value="">All categories</option>
+    {% for category in categories %}
+      <option value="{{ category['id'] }}" {% if selected_category == category['id']|string %}selected{% endif %}>{{ category['name'] }}</option>
+    {% endfor %}
+  </select>
+  <select name="status" aria-label="Filter by stock status">
+    <option value="">All stock status</option>
+    <option value="in" {% if selected_status == 'in' %}selected{% endif %}>In stock</option>
+    <option value="low" {% if selected_status == 'low' %}selected{% endif %}>Low stock</option>
+    <option value="out" {% if selected_status == 'out' %}selected{% endif %}>Out of stock</option>
+  </select>
+  <button class="btn btn-secondary" type="submit">Apply filters</button>
+  {% if q or selected_category or selected_status %}
+    <a class="btn btn-ghost" href="{{ url_for('items') }}">Reset</a>
+  {% endif %}
+</form>
+
+<section class="card">
+  {% if item_rows %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th class="num">Price</th>
+            <th class="num">Stock</th>
+            <th>Status</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in item_rows %}
+            <tr>
+              <td><span class="code">{{ item['code'] }}</span></td>
+              <td>
+                <div class="item-name">{{ item['name'] }}</div>
+                <span class="muted small">{{ item['unit'] }}</span>
+              </td>
+              <td>{{ item['category_name'] }}</td>
+              <td class="num">{{ item['price']|idr }}</td>
+              <td class="num">{{ item['stock'] }} <span class="muted small">/ min {{ item['min_stock'] }}</span></td>
+              <td><span class="badge badge-{{ item['status'] }}">{{ item['status']|status_label }}</span></td>
+              <td class="actions-col">
+                <a class="icon-btn" href="{{ url_for('edit_item', item_id=item['id']) }}" title="Edit {{ item['name'] }}" aria-label="Edit {{ item['name'] }}">{{ icon('edit') }}</a>
+                <button
+                  class="icon-btn icon-btn-danger"
+                  type="button"
+                  title="Delete {{ item['name'] }}"
+                  aria-label="Delete {{ item['name'] }}"
+                  data-delete-url="{{ url_for('delete_item', item_id=item['id']) }}"
+                  data-delete-title="Delete item?"
+                  data-delete-message="Delete &quot;{{ item['name'] }}&quot;? This action cannot be undone."
+                >{{ icon('trash') }}</button>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer">
+      <span class="muted">Showing {{ pagination['start'] }}&ndash;{{ pagination['end'] }} of {{ pagination['total'] }}</span>
+      {% if pagination['pages'] > 1 %}
+        <nav class="pagination" aria-label="Pagination">
+          {% if pagination['prev_url'] %}
+            <a class="page-link" href="{{ pagination['prev_url'] }}" aria-label="Previous page">&lsaquo;</a>
+          {% endif %}
+          {% for link in pagination['links'] %}
+            {% if link['ellipsis'] %}
+              <span class="page-ellipsis">&hellip;</span>
+            {% else %}
+              <a class="page-link {% if link['current'] %}current{% endif %}" href="{{ link['url'] }}" {% if link['current'] %}aria-current="page"{% endif %}>{{ link['number'] }}</a>
+            {% endif %}
+          {% endfor %}
+          {% if pagination['next_url'] %}
+            <a class="page-link" href="{{ pagination['next_url'] }}" aria-label="Next page">&rsaquo;</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      {% if q or selected_category or selected_status %}
+        <h3>No items match your filters</h3>
+        <p>Try a different search term or clear the filters.</p>
+        <a class="btn btn-secondary" href="{{ url_for('items') }}">Clear filters</a>
+      {% else %}
+        <h3>No items yet</h3>
+        <p>Add your first item to start tracking stock.</p>
+        <a class="btn btn-primary" href="{{ url_for('new_item') }}">{{ icon('plus') }} Add item</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

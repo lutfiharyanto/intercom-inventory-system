@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block body_class %}app-body{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <span class="brand-mark">{{ icon('box') }}</span>
+      <span class="brand-name">Inventory</span>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+        {{ icon('dashboard') }} <span>Dashboard</span>
+      </a>
+      <a class="nav-link {% if request.endpoint in ['items', 'new_item', 'edit_item'] %}active{% endif %}" href="{{ url_for('items') }}">
+        {{ icon('box') }} <span>Items</span>
+      </a>
+      <a class="nav-link {% if request.endpoint in ['categories', 'new_category', 'edit_category'] %}active{% endif %}" href="{{ url_for('categories') }}">
+        {{ icon('tag') }} <span>Categories</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <span class="avatar">{{ g.user['username'][0]|upper }}</span>
+        <span class="user-name">{{ g.user['username'] }}</span>
+      </div>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost btn-block" type="submit">{{ icon('logout') }} Logout</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        {{ icon('menu') }}
+      </button>
+      <div class="topbar-title">
+        <h1>{% block page_title %}{% endblock %}</h1>
+      </div>
+    </header>
+
+    <main class="content">
+      {% include "_flash.html" %}
+      {% block page_content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-title">
+  <form method="post" id="confirm-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2 id="confirm-title">Delete item?</h2>
+    <p class="modal-text" id="confirm-message">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
