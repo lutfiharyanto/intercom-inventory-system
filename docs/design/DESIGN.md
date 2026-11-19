@@ -106,12 +106,32 @@ Use existing classes. If a new variant is genuinely needed, add a token and a
 primitive rule to `style.css` first, then use it — never inline values. After
 the change, repeat gates G1-G6 and add the surface to the loop log.
 
-## Known parked issue
+## Wide tables at 360px (resolved)
 
-At 360px the item table (7 columns), the category table, and the dashboard
-"needs attention" table overflow their wrapper. This is pre-existing behaviour:
-the tables scroll horizontally inside `.table-wrap`, but the wrapper is not
-keyboard-focusable and there is no visual scroll affordance. Fixing it properly
-requires either a mobile card layout (structural change, outside the visual
-scope) or adding `tabindex="0"` and a scroll hint to the wrapper (markup
-change). Parked pending a decision; it is not silently "fixed".
+The item table (7 columns), the category table, and both dashboard panels are
+wider than a phone. That is unavoidable without a card layout, so the rule is:
+**the table scrolls inside its own region, and that region is reachable and
+labelled.**
+
+Every `.table-wrap` carries three attributes:
+
+```html
+<div class="table-wrap" tabindex="0" role="region" aria-label="Items table">
+```
+
+- `tabindex="0"` puts the scroll container in the tab order, so arrow keys pan
+  it without a mouse or trackpad.
+- `role="region"` + `aria-label` give it a name in the accessibility tree
+  instead of an anonymous group.
+- At `<= 640px` the wrapper gets `overflow-x: scroll` and a 3px
+  `--rule-strong` right border, so the cut edge is visible before you touch it.
+- At `<= 1023px` it uses a thin scrollbar.
+
+Verified: on `/items`, `/categories`, and `/`, every wrapper is labelled,
+focusable, and `ArrowRight` moves `scrollLeft` by ~37px. The document itself
+never scrolls horizontally at 360/768/1280.
+
+The remaining limitation is honest: on a phone the extra columns still require
+panning. A proper mobile card layout is a structural change and is not part of
+this visual-only scope. Adding a table therefore still means adding its
+`tabindex` and `aria-label`.

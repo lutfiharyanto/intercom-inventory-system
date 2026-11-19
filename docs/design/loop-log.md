@@ -87,25 +87,52 @@ paper-raised on out 7.24.
   token. The margin rule and the ink top rule are the only repeated signatures,
   applied consistently.
 
-## Parked
+### Wide tables at 360px — iter 1 (resolution)
 
-**Mobile wide tables** (items list, categories list, dashboard panel).
+- Previous state: parked. Every wide table scrolled inside `.table-wrap`, but
+  the wrapper was not focusable and had no visual affordance, so a keyboard or
+  screen-reader user could not discover the hidden columns.
+- Decision (user): option 1 — make the wrapper itself the scroll region rather
+  than build a mobile card layout.
+- Hypothesis: `tabindex="0"` + `role="region"` + `aria-label` on `.table-wrap`,
+  plus a 3px right rule and `overflow-x: scroll` at `<= 640px`, raises a11y from
+  3 to 4 on all three affected surfaces without touching layout or tokens.
+- Change: 4 wrappers in 3 templates (attributes only), 2 CSS rules inside the
+  existing media queries. No token changed, so no drift audit re-run was needed
+  beyond the normal gate pass.
+- Verification (CDP, 360px):
 
-- Symptom: at 360px the table clips mid-column inside `.table-wrap`.
-- Why it is not fixed here: correct solutions are structural (card list on
-  mobile) or a markup change (`tabindex="0"`, `role="region"`, visible scroll
-  affordance). Both are outside "visual layer only".
-- Options for the next decision:
-  1. Add `tabindex="0"` and `aria-label` to `.table-wrap` and a 3px right rule
-     as a scroll hint. Small, honest, keyboard-accessible, still scrolls.
-  2. Build a mobile card layout for rows below 640px. Better, but it is a
-     structural change and needs its own iteration budget.
-- Until decided, the score stays at 3 for those surfaces; the redesign is
-  therefore not at exit criteria.
+  | Page | Wrapper | Labelled | Focusable | ArrowRight `scrollLeft` | Edge rule |
+  | --- | --- | --- | --- | --- | --- |
+  | `/items` | Items table | yes | yes | 37px | 3px |
+  | `/categories` | Categories table | yes | yes | 34px | 3px |
+  | `/` | Items needing attention | yes | yes | 37px | 3px |
+  | `/` | Recently added items | yes | yes | 0 (fits) | 3px |
 
-## Next surfaces if the loop continues
+- Result: items 22/25, categories 23/25, dashboard 23/25 — all with a11y 4.
+  Accepted. Every surface now meets the exit threshold.
+- Remaining weakness: on a phone the extra columns still require panning. The
+  right rule signals the cut, but a reader must still discover that panning is
+  possible. A card layout would be better and is deliberately out of scope.
 
-1. Decide the parked mobile table item.
-2. Re-run G1-G6 after the decision.
-3. Add the skill file (`.opencode/skills/inventory-ui/SKILL.md`) encoding this
-   loop, the gate commands, and the rubric.
+## Exit criteria
+
+| Criterion | Target | Result |
+| --- | --- | --- |
+| Rubric total | >= 20/25 per surface | lowest is items at 22/25 |
+| No criterion below 4 | all five >= 4 | met on every surface |
+| G1-G6 gates | all pass | pass (see table above) |
+| Overflow | zero at 360/768/1280 | 21/21 combinations clean |
+| Tests | green | 39 passed |
+| Evidence | every state at 3 widths | 33 PNG in `docs/design/after/` |
+
+Tag: `v1-ledger`. The loop is closed.
+
+## If the loop reopens
+
+1. Re-read `docs/design/DESIGN.md`; tokens are frozen unless a new direction is
+   approved.
+2. Run the six gates before and after any change.
+3. Add the surface to this log with a hypothesis and a score.
+4. Any future mobile table work starts from the resolved section in
+   `DESIGN.md`; do not silently drop the `tabindex`/`aria-label` attributes.
