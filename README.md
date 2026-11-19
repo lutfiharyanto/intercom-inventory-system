@@ -12,7 +12,7 @@ categories, stock tracking, search, filters, pagination, and a dark cyan UI.
 - Category CRUD with protection against deleting categories in use
 - Search by name or code, filter by category and stock status, pagination
 - CSRF protection on every form, parameterized SQL queries, server-side validation
-- Responsive dark theme with a cyan accent, no CDN or CSS framework
+- Responsive paper-and-ink theme with self-hosted fonts, no CDN or CSS framework
 
 ## Requirements
 
@@ -67,8 +67,10 @@ app.py                 Flask app factory, routes, validation, helpers
 db.py                  SQLite connection handling and seed data
 schema.sql             Database schema
 templates/             Jinja templates (base layout, pages, forms)
-static/css/style.css   Dark cyan theme and responsive layout
+static/css/style.css   Ledger design system: tokens, primitives, layout
+static/fonts/          Self-hosted Newsreader, Public Sans, IBM Plex Mono (OFL)
 static/js/app.js       Mobile sidebar, delete dialog, alerts, submit state
+docs/design/           Brief, design system, loop log, before/after captures
 tests/                 pytest suite with an isolated temporary database
 inventory.db           Generated at runtime (ignored by git)
 ```
